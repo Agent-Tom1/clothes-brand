@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Brand</title>
+    <style>
+        :root {
+            --primary-color: #ff6f61;
+            --secondary-color: #4a4a4a;
+            --background-color: #f9f9f9;
+            --text-color: #333;
+            --font-family: 'Arial', sans-serif;
+            --spacing: 16px;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-family);
+            line-height: 1.6;
+            background: var(--background-color);
+            color: var(--text-color);
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: var(--spacing) 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: var(--spacing);
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 80vh;
+            text-align: center;
+            padding: var(--spacing);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin: var(--spacing) 0;
+        }
+
+        .cta-button {
+            background-color: white;
+            color: var(--primary-color);
+            border: none;
+            padding: var(--spacing) var(--spacing * 2);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+            transform: scale(1.05);
+        }
+
+        section {
+            padding: var(--spacing * 4) 0;
+            text-align: center;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: var(--spacing * 2);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial-section {
+            background: #eaeaea;
+            padding: var(--spacing * 4) 0;
+        }
+
+        .testimonial {
+            font-style: italic;
+            margin: var(--spacing) 0;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: var(--spacing * 2) 0;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 var(--spacing);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Fashion Brand</h1>
+            <div>
+                <a href="#features">Features</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Discover Your Style</h1>
+        <p>Be bold, be you, find the perfect outfit for every occasion.</p>
+        <button class="cta-button">Shop Now</button>
+    </section>
+
+    <section id="features">
+        <h2>Our Features</h2>
+        <div class="features">
+            <div class="feature-card">
+                <h3>Quality Materials</h3>
+                <p>We use the best fabrics to ensure comfort and durability.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Trendy Designs</h3>
+                <p>Stay ahead of the fashion curve with our latest collections.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Sustainable Practices</h3>
+                <p>Committed to eco-friendly materials and processes.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Customer Support</h3>
+                <p>Your satisfaction is our priority. We're here to help.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonial-section">
+        <h2>What Our Customers Say</h2>
+        <blockquote class="testimonial">"The best clothes I’ve ever bought! Quality is fantastic!"</blockquote>
+        <blockquote class="testimonial">"Trendy and affordable! I love my new outfits!"</blockquote>
+    </section>
+
+    <section>
+        <h2>Join Our Community</h2>
+        <button class="cta-button">Sign Up</button>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Fashion Brand. All rights reserved.</p>
+        <a href="#about">About</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Service</a>
+        <a href="#social">Follow Us</a>
+    </footer>
+</body>
+</html>
