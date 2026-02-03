@@ -12,6 +12,7 @@
             --text-color: #333;
             --font-family: 'Arial', sans-serif;
             --spacing: 16px;
+            --footer-bg: #333;
         }
 
         body {
@@ -26,6 +27,9 @@
             background-color: var(--primary-color);
             color: white;
             padding: var(--spacing) 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         nav {
@@ -50,6 +54,12 @@
 
         nav a:hover {
             color: rgba(255, 255, 255, 0.8);
+        }
+
+        section {
+            padding: var(--spacing * 4) 0;
+            text-align: center;
+            scroll-margin-top: var(--spacing * 8);
         }
 
         .hero {
@@ -80,6 +90,7 @@
             font-size: 1rem;
             cursor: pointer;
             transition: background-color 0.3s, transform 0.3s;
+            border-radius: 4px;
         }
 
         .cta-button:hover {
@@ -87,20 +98,15 @@
             transform: scale(1.05);
         }
 
-        section {
-            padding: var(--spacing * 4) 0;
-            text-align: center;
-        }
-
-        .features {
+        .collection {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: var(--spacing);
             max-width: 1200px;
             margin: 0 auto;
         }
 
-        .feature-card {
+        .collection-item {
             background: white;
             border-radius: 8px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -108,13 +114,16 @@
             transition: transform 0.3s;
         }
 
-        .feature-card:hover {
+        .collection-item:hover {
             transform: translateY(-5px);
         }
 
-        .testimonial-section {
+        .about, .contact {
             background: #eaeaea;
-            padding: var(--spacing * 4) 0;
+        }
+
+        .testimonial-section {
+            background: #f2f2f2;
         }
 
         .testimonial {
@@ -123,7 +132,7 @@
         }
 
         footer {
-            background-color: var(--primary-color);
+            background-color: var(--footer-bg);
             color: white;
             text-align: center;
             padding: var(--spacing * 2) 0;
@@ -134,6 +143,17 @@
             text-decoration: none;
             margin: 0 var(--spacing);
         }
+
+        /* Responsive Typography */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -141,41 +161,46 @@
         <nav>
             <h1>Fashion Brand</h1>
             <div>
-                <a href="index.html">Home</a>
-                <a href="features.html">Features</a>
-                <a href="testimonials.html">Testimonials</a>
-                <a href="contact.html">Contact</a>
+                <a href="#home">Home</a>
+                <a href="#collection">Collection</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
             </div>
         </nav>
     </header>
 
     <main>
-        <section class="hero">
+        <section id="home" class="hero">
             <h1>Discover Your Style</h1>
             <p>Be bold, be you, find the perfect outfit for every occasion.</p>
             <button class="cta-button">Shop Now</button>
         </section>
 
-        <section id="features">
-            <h2>Our Features</h2>
-            <div class="features">
-                <div class="feature-card">
-                    <h3>Quality Materials</h3>
-                    <p>We use the best fabrics to ensure comfort and durability.</p>
+        <section id="collection">
+            <h2>Our Collection</h2>
+            <div class="collection">
+                <div class="collection-item">
+                    <h3>Summer Dresses</h3>
+                    <p>Explore our latest summer dresses designed for comfort and style.</p>
                 </div>
-                <div class="feature-card">
-                    <h3>Trendy Designs</h3>
-                    <p>Stay ahead of the fashion curve with our latest collections.</p>
+                <div class="collection-item">
+                    <h3>Casual Wear</h3>
+                    <p>Check out our versatile casual wear for everyday comfort.</p>
                 </div>
-                <div class="feature-card">
-                    <h3>Sustainable Practices</h3>
-                    <p>Committed to eco-friendly materials and processes.</p>
+                <div class="collection-item">
+                    <h3>Accessories</h3>
+                    <p>Complete your look with our trendy accessories.</p>
                 </div>
-                <div class="feature-card">
-                    <h3>Customer Support</h3>
-                    <p>Your satisfaction is our priority. We're here to help.</p>
+                <div class="collection-item">
+                    <h3>Shoes</h3>
+                    <p>Step out in style with our latest shoe collection.</p>
                 </div>
             </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2>About Us</h2>
+            <p>We are a fashion brand dedicated to creating stylish and sustainable clothing options for everyone.</p>
         </section>
 
         <section id="testimonials" class="testimonial-section">
@@ -184,9 +209,10 @@
             <blockquote class="testimonial">"Trendy and affordable! I love my new outfits!"</blockquote>
         </section>
 
-        <section>
-            <h2>Join Our Community</h2>
-            <button class="cta-button">Sign Up</button>
+        <section id="contact" class="contact">
+            <h2>Contact Us</h2>
+            <p>If you have any questions, feel free to reach out!</p>
+            <button class="cta-button">Get in Touch</button>
         </section>
     </main>
 
